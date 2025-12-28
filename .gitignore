@@ -1,6 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
+# =====================================================
+# Dependencies
+# =====================================================
 /node_modules
 /.pnp
 .pnp.*
@@ -10,32 +12,165 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
+# Monorepo node_modules
+apps/*/node_modules
+packages/*/node_modules
 
-# next.js
+# =====================================================
+# Testing
+# =====================================================
+/coverage
+*.lcov
+.nyc_output
+
+# =====================================================
+# Next.js
+# =====================================================
 /.next/
 /out/
+.next/
+out/
 
-# production
+# Next.js in apps
+apps/web/.next/
+apps/web/out/
+
+# =====================================================
+# NestJS
+# =====================================================
+/dist
+apps/api/dist/
+
+# =====================================================
+# Production
+# =====================================================
 /build
+build/
 
-# misc
+# =====================================================
+# Environment Variables
+# =====================================================
+# IMPORTANT: Never commit real .env files!
+.env
+.env*.local
+.env.production
+
+# But keep examples
+!.env.example
+!env.example
+
+# =====================================================
+# Supabase Self-hosted
+# =====================================================
+# Docker volumes (persistent data)
+supabase/volumes/db/data/
+supabase/volumes/storage/
+supabase/volumes/logs/
+
+# Supabase env (contains secrets!)
+supabase/docker/.env
+
+# Keep env example
+!supabase/docker/env.example
+
+# =====================================================
+# Docker
+# =====================================================
+*.log
+docker-compose.override.yml
+
+# =====================================================
+# IDEs and Editors
+# =====================================================
+# VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Cursor
+.cursor/
+
+# JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# =====================================================
+# OS Files
+# =====================================================
 .DS_Store
-*.pem
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
 
-# debug
+# =====================================================
+# Certificates and Keys
+# =====================================================
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+
+# =====================================================
+# Logs
+# =====================================================
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+lerna-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# =====================================================
+# Temporary Files
+# =====================================================
+*.tmp
+*.temp
+.cache/
+tmp/
+temp/
 
-# vercel
-.vercel
-
-# typescript
+# =====================================================
+# TypeScript
+# =====================================================
 *.tsbuildinfo
 next-env.d.ts
+
+# =====================================================
+# Vercel
+# =====================================================
+.vercel
+
+# =====================================================
+# Turbo
+# =====================================================
+.turbo
+
+# =====================================================
+# Backups
+# =====================================================
+*.backup
+*.bak
+*.sql.gz
+backups/
+
+# Database dumps
+*.dump
+*.sql
+# But keep migration files
+!supabase/migrations/*.sql
