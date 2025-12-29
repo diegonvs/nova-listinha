@@ -67,10 +67,12 @@ else
     exit 1
 fi
 
-# Check Docker Compose
+# Check Docker Compose and set command
 if docker compose version &> /dev/null; then
-    success "Docker Compose installed"
+    DOCKER_COMPOSE="docker compose"
+    success "Docker Compose (v2) installed"
 elif command -v docker-compose &> /dev/null; then
+    DOCKER_COMPOSE="docker-compose"
     success "Docker Compose (v1) installed"
 else
     error "Docker Compose is not installed"
@@ -165,11 +167,11 @@ info "Starting Supabase stack..."
 
 cd supabase/docker
 
-if docker compose ps | grep -q "supabase-db"; then
+if $DOCKER_COMPOSE ps | grep -q "supabase-db"; then
     warn "Supabase is already running"
 else
     info "This may take a few minutes on first run..."
-    docker compose up -d
+    $DOCKER_COMPOSE up -d
     
     # Wait for PostgreSQL to be ready
     info "Waiting for PostgreSQL to be ready..."
@@ -229,7 +231,7 @@ echo "     - NestJS: npm run dev:api (when created)"
 echo ""
 info "Useful commands:"
 echo "  - Validate setup: bash scripts/validate-setup.sh"
-echo "  - Supabase logs: npm run supabase:logs"
-echo "  - Stop Supabase: npm run supabase:down"
+echo "  - Supabase logs: cd supabase/docker && $DOCKER_COMPOSE logs -f"
+echo "  - Stop Supabase: cd supabase/docker && $DOCKER_COMPOSE down"
 echo ""
 

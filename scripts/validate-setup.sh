@@ -83,7 +83,18 @@ echo ""
 check_command "node"
 check_command "npm"
 check_command "docker"
-check_command "docker-compose" || check_command "docker" # docker compose v2
+
+# Check Docker Compose and set command
+if docker compose version &> /dev/null; then
+    DOCKER_COMPOSE="docker compose"
+    pass "Docker Compose (v2) is installed"
+elif command -v docker-compose &> /dev/null; then
+    DOCKER_COMPOSE="docker-compose"
+    pass "Docker Compose (v1) is installed"
+else
+    fail "Docker Compose is not installed"
+    DOCKER_COMPOSE=""
+fi
 
 # Check Node version
 NODE_VERSION=$(node -v | cut -d'v' -f2 | cut -d'.' -f1)
