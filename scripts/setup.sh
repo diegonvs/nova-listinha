@@ -115,8 +115,20 @@ cd supabase/docker
 if [ ! -f ".env" ]; then
     info "Creating Supabase .env file..."
     cp env.example .env
-    
-    # Generate secrets
+    NEEDS_SECRETS=true
+else
+    success "Supabase .env already exists"
+    # Check if secrets need to be generated
+    if grep -q "your-super-secret-jwt-token-with-at-least-32-characters" .env 2>/dev/null; then
+        info ".env has default secrets, generating new ones..."
+        NEEDS_SECRETS=true
+    else
+        NEEDS_SECRETS=false
+    fi
+fi
+
+# Generate secrets if needed
+if [ "$NEEDS_SECRETS" = true ]; then
     info "Generating secure secrets..."
     JWT_SECRET=$(openssl rand -base64 32)
     SECRET_KEY_BASE=$(openssl rand -base64 32)
@@ -135,11 +147,11 @@ if [ ! -f ".env" ]; then
         sed -i "s|POSTGRES_PASSWORD=your-super-secret-db-password|POSTGRES_PASSWORD=$POSTGRES_PASSWORD|g" .env
     fi
     
-    success "Supabase .env created with generated secrets"
+    success "Secrets generated and updated in .env"
     warn "IMPORTANT: You need to generate JWT keys (ANON_KEY and SERVICE_ROLE_KEY)"
     warn "Run: node scripts/generate-jwt-keys.js"
 else
-    success "Supabase .env already exists"
+    success "Secrets already configured"
 fi
 
 cd ../..
