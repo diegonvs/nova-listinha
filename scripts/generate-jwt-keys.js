@@ -99,7 +99,9 @@ try {
   console.log('✅ .env file updated with generated keys\n');
   
   console.log('🔄 Restart Supabase to apply changes:');
-  console.log('   cd supabase/docker && docker compose restart\n');
+  console.log('   cd supabase/docker');
+  console.log('   docker-compose down && docker-compose up -d');
+  console.log('   (or: docker compose down && docker compose up -d for v2)\n');
 
 } catch (error) {
   console.error('❌ Error generating keys:', error.message);
