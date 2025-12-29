@@ -167,6 +167,20 @@ info "Starting Supabase stack..."
 
 cd supabase/docker
 
+# Check if volumes directory exists with permission issues
+if [ -d "volumes" ]; then
+    warn "Volumes directory already exists"
+    warn "This may cause permission errors on macOS"
+    echo -n "Would you like to clean it up? (y/N): "
+    read -r response
+    if [[ "$response" =~ ^[Yy]$ ]]; then
+        info "Stopping containers and cleaning volumes..."
+        $DOCKER_COMPOSE down -v 2>/dev/null || true
+        rm -rf volumes/
+        success "Volumes cleaned"
+    fi
+fi
+
 if $DOCKER_COMPOSE ps | grep -q "supabase-db"; then
     warn "Supabase is already running"
 else
@@ -183,6 +197,7 @@ else
         RETRY_COUNT=$((RETRY_COUNT+1))
         if [ $RETRY_COUNT -ge $MAX_RETRIES ]; then
             error "PostgreSQL failed to start"
+            error "Try running: bash scripts/reset-supabase.sh"
             exit 1
         fi
         echo -n "."
