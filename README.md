@@ -1,23 +1,23 @@
 # 🛒 Nova Listinha
 
-Aplicação web colaborativa de lista de compras familiar, desenvolvida em React/Next.js com backend NestJS e Supabase.
+Collaborative family shopping list web application, built with React/Next.js, NestJS backend, and Supabase.
 
-## 📋 Visão Geral
+## 📋 Overview
 
-**Nova Listinha** é uma solução completa para gerenciar listas de compras compartilhadas em família. Desenvolvida para uso doméstico com foco em simplicidade, colaboração em tempo real e analytics inteligentes.
+**Nova Listinha** is a complete solution for managing shared family shopping lists. Developed for home use with focus on simplicity, real-time collaboration, and smart analytics.
 
-### Principais Características
+### Key Features
 
-- 🏠 **Uso Familiar** - Lista compartilhada entre membros da família
-- ⚡ **Realtime Sync** - Atualizações instantâneas entre dispositivos
-- 📊 **Analytics** - Histórico de compras e insights
-- 🎨 **Dark Mode** - Tema escuro/claro com preferência persistente
-- 💰 **Gestão de Preços** - Controle de gastos (opcional)
-- 🔐 **Self-hosted** - Controle total dos dados
+- 🏠 **Family Use** - Shared list among family members
+- ⚡ **Realtime Sync** - Instant updates across devices
+- 📊 **Analytics** - Purchase history and insights
+- 🎨 **Dark Mode** - Dark/light theme with persistent preference
+- 💰 **Price Management** - Expense tracking (optional)
+- 🔐 **Self-hosted** - Full data control
 
-## 🏗️ Arquitetura
+## 🏗️ Architecture
 
-### Stack Tecnológica
+### Tech Stack
 
 ```
 Frontend:  Next.js 16 + React 19 + TypeScript + Tailwind CSS v4
@@ -26,202 +26,254 @@ Database:  Supabase (self-hosted) - PostgreSQL + Auth + Realtime
 UI:        shadcn/ui + Lucide React
 ```
 
-### Estrutura do Monorepo
+### Monorepo Structure
 
 ```
 nova-listinha/
 ├── apps/
 │   ├── web/           # Next.js Frontend
-│   └── api/           # NestJS Backend (em desenvolvimento)
-├── packages/          # Código compartilhado
+│   └── api/           # NestJS Backend (in development)
+├── packages/          # Shared code
+│   ├── types/        # TypeScript types
+│   └── config/       # Shared configs
 ├── supabase/          # Self-hosted Supabase
 │   ├── docker/        # Docker Compose config
 │   └── migrations/    # SQL migrations
-└── docs/              # Documentação completa
+├── scripts/           # Automation scripts
+└── docs/              # Complete documentation
 ```
 
 ## 🚀 Quick Start
 
-### Pré-requisitos
+### Prerequisites
 
 - Node.js 18+
 - Docker & Docker Compose
-- 8GB RAM (mínimo para Supabase)
+- 8GB RAM (minimum for Supabase)
 
-### 1. Instalar Dependências
+### Automated Setup (Recommended)
+
+```bash
+# Run automated setup
+bash scripts/setup.sh
+
+# Generate JWT keys
+node scripts/generate-jwt-keys.js
+
+# Validate installation
+bash scripts/validate-setup.sh
+```
+
+### Manual Setup
+
+#### 1. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Configurar Supabase (Self-hosted)
+#### 2. Configure Supabase (Self-hosted)
 
 ```bash
-# Navegar para pasta do Supabase
+# Navigate to Supabase folder
 cd supabase/docker
 
-# Configurar variáveis de ambiente
+# Configure environment variables
 cp env.example .env
-nano .env  # Editar com seus valores
+nano .env  # Edit with your values
 
-# Iniciar Supabase
+# Start Supabase
 docker compose up -d
 
-# Verificar status
+# Check status
 docker compose ps
 ```
 
-### 3. Aplicar Migrations
+#### 3. Apply Migrations
 
 ```bash
 # Via Supabase Studio (http://localhost:3001)
-# SQL Editor → Copiar conteúdo de supabase/migrations/001_initial_schema.sql → Run
+# SQL Editor → Copy content from supabase/migrations/001_initial_schema.sql → Run
+
+# Or via CLI
+docker exec -i supabase-db psql -U postgres < supabase/migrations/001_initial_schema.sql
 ```
 
-### 4. Rodar Aplicação
+#### 4. Run Application
 
 ```bash
-# Voltar para raiz
+# Return to root
 cd ../..
 
-# Desenvolvimento
-npm run dev
+# Development
+npm run dev:web
 
-# Acessar:
+# Access:
 # Frontend: http://localhost:3000
 # Supabase Studio: http://localhost:3001
 # Supabase API: http://localhost:8000
 ```
 
-## 📚 Documentação
+## 📚 Documentation
 
-### Para Começar
-- **[GETTING_STARTED.md](./GETTING_STARTED.md)** - Guia passo-a-passo de setup completo
-- **[SUMMARY.md](./SUMMARY.md)** - Resumo executivo do projeto
+### Getting Started
+- **[QUICKSTART.md](./QUICKSTART.md)** - One-command automated setup
+- **[GETTING_STARTED.md](./GETTING_STARTED.md)** - Complete step-by-step setup guide
+- **[SUMMARY.md](./SUMMARY.md)** - Project executive summary
 
-### Arquitetura e Decisões
-- **[ARCHITECTURE.md](./ARCHITECTURE.md)** - Arquitetura completa do sistema
-- **[DECISIONS.md](./DECISIONS.md)** - Decisões arquiteturais e justificativas
+### Architecture and Decisions
+- **[ARCHITECTURE.md](./ARCHITECTURE.md)** - Complete system architecture
+- **[DECISIONS.md](./DECISIONS.md)** - Architectural decisions and justifications
+- **[SYSTEM_DIAGRAM.md](./SYSTEM_DIAGRAM.md)** - Visual architecture diagrams
 
-### Para Desenvolvedores/LLMs
-- **[AGENTS.md](./AGENTS.md)** - Guia de referência rápida
-- **[docs/](./docs/)** - Documentação detalhada (features, design system, etc.)
+### For Developers/LLMs
+- **[AGENTS.md](./AGENTS.md)** - Quick reference guide
+- **[FILES.md](./FILES.md)** - Index of all created files
+- **[docs/](./docs/)** - Detailed documentation (features, design system, etc.)
 
-## ✨ Status do Projeto
+## ✨ Project Status
 
-### ✅ Implementado (MVP Atual)
+### ✅ Implemented (Current MVP)
 
-- Interface completa em Next.js
-- Componentes UI (shadcn/ui)
-- Design system definido
+- Complete Next.js interface
+- UI Components (shadcn/ui)
+- Defined design system
 - Dark mode toggle
-- Mock data e estado local
+- Mock data and local state
 
-### 🟡 Em Desenvolvimento (Fase 1)
+### 🟡 In Development (Phase 1)
 
-- [ ] Supabase self-hosted
-- [ ] Schema do banco (✅ criado, ⏳ aplicar)
-- [ ] Auth real (substituir mock)
-- [ ] Persistência de dados
+- [x] Supabase self-hosted setup
+- [x] Database schema created
+- [x] Docker configuration
+- [x] Automation scripts
+- [x] Monorepo structure
+- [ ] Real authentication (replace mock)
+- [ ] Data persistence
 - [ ] Realtime sync
-- [ ] Backend NestJS
+- [ ] NestJS backend implementation
 
-### 🔵 Próximas Fases
+### 🔵 Next Phases
 
-**Fase 2 (MVP Features):**
-- Analytics com dados reais
-- Sistema de famílias
-- Campos: price, notes, is_urgent
-- Dark mode persistente
+**Phase 2 (MVP Features):**
+- Analytics with real data
+- Family system
+- Fields: price, notes, is_urgent
+- Persistent dark mode
 
-**Fase 3 (Produção):**
-- PWA (instalável)
-- Notificações push
-- Backups automáticos
-- Monitoramento
+**Phase 3 (Production):**
+- PWA (installable)
+- Push notifications
+- Automatic backups
+- Monitoring
 
 ## 🎨 Design System
 
-### Paleta de Cores
+### Color Palette
 
 ```
-Primary (Verde):    #4CAF50  - Ações principais
-Secondary (Azul):   #2196F3  - Informações
-Accent (Laranja):   #FF9800  - Destaques
-Destructive:        #F44336  - Exclusões
+Primary (Green):    #4CAF50  - Main actions
+Secondary (Blue):   #2196F3  - Information
+Accent (Orange):    #FF9800  - Highlights
+Destructive:        #F44336  - Deletions
 ```
 
-### Categorias
+### Categories
 
 ```
-Alimentos: #FF6B6B 🍎
-Bebidas:   #4ECDC4 🥤
-Limpeza:   #45B7D1 🧹
-Pessoal:   #FFA07A 🧴
-Outros:    #95E1D3 📦
+Food:     #FF6B6B 🍎
+Drinks:   #4ECDC4 🥤
+Cleaning: #45B7D1 🧹
+Personal: #FFA07A 🧴
+Other:    #95E1D3 📦
 ```
 
-## 🛠️ Scripts Disponíveis
+## 🛠️ Available Scripts
+
+### Current
 
 ```bash
-npm run dev         # Desenvolvimento (Next.js)
-npm run build       # Build produção
-npm run start       # Rodar build
-npm run lint        # Linter
+npm run dev:web        # Development (Next.js)
+npm run build:web      # Production build
+npm run start          # Run build
+npm run lint           # Linter
 ```
 
-### Scripts Futuros (Monorepo)
+### Supabase
 
 ```bash
-npm run dev:web     # Next.js dev
-npm run dev:api     # NestJS dev
-npm run dev         # Ambos simultaneamente
+npm run supabase:up    # Start Supabase stack
+npm run supabase:down  # Stop Supabase stack
+npm run supabase:logs  # View logs
 ```
 
-## 📦 Principais Dependências
+### Docker (Full Stack)
 
-### Frontend
-- `next` - Framework React
+```bash
+npm run docker:up      # Start all services
+npm run docker:down    # Stop all services
+npm run docker:logs    # View logs
+```
+
+### Utilities
+
+```bash
+npm run setup          # Automated setup
+bash scripts/validate-setup.sh  # Validate installation
+```
+
+## 📦 Main Dependencies
+
+### Frontend (`apps/web/`)
+- `next` - React framework
 - `react` + `react-dom` - UI library
 - `@supabase/ssr` - Supabase client
 - `tailwindcss` - Styling
-- `lucide-react` - Ícones
-- `shadcn/ui` - Componentes UI
+- `lucide-react` - Icons
+- `shadcn/ui` - UI components
 
-### Backend (em desenvolvimento)
-- `@nestjs/core` - Framework backend
+### Backend (in development - `apps/api/`)
+- `@nestjs/core` - Backend framework
 - `@supabase/supabase-js` - Supabase client
 
-## 🔐 Segurança
+### Infrastructure
+- Docker & Docker Compose
+- Supabase (self-hosted)
+- PostgreSQL 15
 
-### Implementado
-- ✅ Row Level Security (RLS) no schema
-- ✅ Separação de roles (anon vs service_role)
-- ✅ Validação de dados no frontend
+## 🔐 Security
 
-### A Implementar
+### Implemented
+- ✅ Row Level Security (RLS) in schema
+- ✅ Role separation (anon vs service_role)
+- ✅ Frontend data validation
+- ✅ Environment variables isolation
+- ✅ JWT-based authentication (Supabase)
+
+### To Implement
 - [ ] HTTPS via reverse proxy
-- [ ] Firewall configurado
+- [ ] Firewall configuration
 - [ ] Rate limiting
-- [ ] Backups automáticos
+- [ ] Automatic backups
 
-## 🤝 Contribuindo
+## 🤝 Contributing
 
-Este é um projeto pessoal/familiar, mas sugestões são bem-vindas!
+This is a personal/family project, but suggestions are welcome!
 
-## 📝 Licença
+## 📝 License
 
-Este projeto é privado e de uso pessoal.
+This project is private and for personal use.
 
-## 🔗 Links Úteis
+## 🔗 Useful Links
 
 - [Next.js Docs](https://nextjs.org/docs)
 - [NestJS Docs](https://docs.nestjs.com)
 - [Supabase Self-hosting](https://supabase.com/docs/guides/self-hosting)
 - [shadcn/ui](https://ui.shadcn.com)
+- [Tailwind CSS v4](https://tailwindcss.com/docs)
 
 ---
 
-**Status:** 🟡 Em Desenvolvimento Ativo  
-**Versão:** 1.0.0-alpha  
-**Última atualização:** Dezembro 2024
+**Status:** 🟡 Active Development  
+**Version:** 1.0.0-alpha  
+**Last Updated:** December 2024

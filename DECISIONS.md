@@ -1,132 +1,132 @@
-# 📊 System Design - Nova Listinha: Decisões e Implementação
+# 📊 System Design - Nova Listinha: Decisions and Implementation
 
-## 🎯 Decisões Arquiteturais Finais
+## 🎯 Final Architectural Decisions
 
-### 1. Arquitetura: Monorepo Híbrido ✅
+### 1. Architecture: Hybrid Monorepo ✅
 
-**Decisão:** Next.js (frontend) + NestJS (backend) em monorepo
+**Decision:** Next.js (frontend) + NestJS (backend) in monorepo
 
-**Estrutura:**
+**Structure:**
 ```
 nova-listinha/
 ├── apps/
-│   ├── web/          # Next.js 14+ (já existente)
-│   └── api/          # NestJS (a criar)
-├── packages/         # Código compartilhado
+│   ├── web/          # Next.js 14+ (existing)
+│   └── api/          # NestJS (to be created)
+├── packages/         # Shared code
 └── supabase/         # Self-hosted
 ```
 
-**Justificativa:**
-- Mantém trabalho já feito no Next.js
-- NestJS para lógica de negócio complexa
-- Compartilhamento de tipos TypeScript
-- DX melhor (desenvolvimento unificado)
+**Justification:**
+- Preserves existing Next.js work
+- NestJS for complex business logic
+- TypeScript types sharing
+- Better DX (unified development)
 
 ---
 
 ### 2. Backend/Database: Supabase Self-hosted ✅
 
-**Decisão:** PostgreSQL via Supabase self-hosted no servidor caseiro
+**Decision:** PostgreSQL via Supabase self-hosted on home server
 
-**O que o Supabase oferece (self-hosted = cloud):**
-| Recurso | Disponível | Notas |
-|---------|------------|-------|
-| PostgreSQL 15+ | ✅ | Banco completo |
+**What Supabase offers (self-hosted = cloud):**
+| Feature | Available | Notes |
+|---------|-----------|-------|
+| PostgreSQL 15+ | ✅ | Complete database |
 | PostgREST | ✅ | Auto-generated REST API |
 | GoTrue Auth | ✅ | JWT, OAuth, Magic Links |
 | Realtime | ✅ | WebSocket subscriptions |
 | Storage | ✅ | Object storage (S3-like) |
 | Edge Functions | ✅ | Deno runtime |
 | Dashboard UI | ✅ | Studio interface |
-| Row Level Security | ✅ | Security nativa |
-| Automatic backups | ❌ | Você configura |
-| Managed updates | ❌ | Você atualiza |
+| Row Level Security | ✅ | Native security |
+| Automatic backups | ❌ | You configure |
+| Managed updates | ❌ | You update |
 
-**Requisitos Hardware:**
+**Hardware Requirements:**
 ```yaml
-Recomendado:
+Recommended:
   CPU: 4 cores
   RAM: 8 GB (Supabase ~3-4GB idle)
   Storage: 50-100 GB SSD
-  Rede: 100 Mbps
+  Network: 100 Mbps
 ```
 
 ---
 
-### 3. Sistema Multi-usuário: Lista Compartilhada Simples ✅
+### 3. Multi-user System: Simple Shared List ✅
 
-**Decisão:** 1 família = 1 lista compartilhada
+**Decision:** 1 family = 1 shared list
 
 **Schema:**
-- `families` - A casa/família
-- `family_members` - Usuários na família (role: admin/member)
-- `shopping_items` - Itens da lista
-- `user_profiles` - Dados extras dos usuários
+- `families` - The household/family
+- `family_members` - Users in family (role: admin/member)
+- `shopping_items` - List items
+- `user_profiles` - Extra user data
 
-**Futura evolução:** Múltiplas listas por família (Fase 2)
-
----
-
-### 4. Campos do Banco de Dados ✅
-
-**Decisão:** Incluir todos os campos solicitados
-
-**Tabela `shopping_items`:**
-```sql
-- price DECIMAL(10,2)          ✅ Preço por unidade
-- notes TEXT                   ✅ Observações do usuário
-- is_urgent BOOLEAN            ✅ Flag de prioridade
-```
-
-**Tabela `purchase_history`:**
-```sql
-✅ Separada para analytics
-✅ Populada automaticamente via trigger
-✅ Mantém histórico mesmo após deletar item
-```
-
-**Categorias:**
-```sql
-✅ Globais (compartilhadas entre famílias)
-✅ 5 categorias padrão:
-   - Alimentos (#FF6B6B)
-   - Bebidas (#4ECDC4)
-   - Limpeza (#45B7D1)
-   - Pessoal (#FFA07A)
-   - Outros (#95E1D3)
-```
+**Future evolution:** Multiple lists per family (Phase 2)
 
 ---
 
-### 5. Features MVP (Fase 1) ✅
+### 4. Database Fields ✅
 
-**Decisão:** Implementar em 2-3 semanas
+**Decision:** Include all requested fields
 
-**Funcionalidades:**
-- ✅ Auth real (Supabase Auth substituindo mock)
-- ✅ CRUD de items com persistência
-- ✅ Campos: price, notes, is_urgent
-- ✅ Sistema de família básico
-- ✅ Realtime sync entre dispositivos
-- ✅ Analytics com dados reais (purchase_history)
-- ✅ Dark mode persistente (salvo no user_profile)
-- ✅ Busca e filtros funcionais
+**Table `shopping_items`:**
+```sql
+- price DECIMAL(10,2)          ✅ Price per unit
+- notes TEXT                   ✅ User observations
+- is_urgent BOOLEAN            ✅ Priority flag
+```
 
-**Não incluído no MVP:**
-- ❌ Múltiplas listas
-- ❌ Notificações push
-- ❌ PWA instalável
-- ❌ OCR de nota fiscal
+**Table `purchase_history`:**
+```sql
+✅ Separated for analytics
+✅ Auto-populated via trigger
+✅ Keeps history even after deleting item
+```
+
+**Categories:**
+```sql
+✅ Global (shared between families)
+✅ 5 default categories:
+   - Food (#FF6B6B)
+   - Drinks (#4ECDC4)
+   - Cleaning (#45B7D1)
+   - Personal (#FFA07A)
+   - Other (#95E1D3)
+```
 
 ---
 
-### 6. Deploy: Self-hosting Caseiro ✅
+### 5. MVP Features (Phase 1) ✅
 
-**Decisão:** Servidor em casa, controle total
+**Decision:** Implement in 2-3 weeks
 
-**Infraestrutura:**
+**Features:**
+- ✅ Real auth (Supabase Auth replacing mock)
+- ✅ Items CRUD with persistence
+- ✅ Fields: price, notes, is_urgent
+- ✅ Basic family system
+- ✅ Realtime sync between devices
+- ✅ Analytics with real data (purchase_history)
+- ✅ Persistent dark mode (saved in user_profile)
+- ✅ Functional search and filters
+
+**Not included in MVP:**
+- ❌ Multiple lists
+- ❌ Push notifications
+- ❌ Installable PWA
+- ❌ Receipt OCR
+
+---
+
+### 6. Deploy: Home Self-hosting ✅
+
+**Decision:** Home server, full control
+
+**Infrastructure:**
 ```
-Servidor Caseiro
+Home Server
 ├── Supabase Stack (Docker Compose)
 │   ├── PostgreSQL :5432
 │   ├── Kong (API Gateway) :8000
@@ -138,189 +138,189 @@ Servidor Caseiro
 └── Next.js Frontend :3000
 ```
 
-**Acesso:**
+**Access:**
 - Local: `http://192.168.1.X:3000`
-- Rede externa: Via reverse proxy (Nginx/Caddy) com HTTPS
+- External network: Via reverse proxy (Nginx/Caddy) with HTTPS
 
 ---
 
-## 📋 Schema Completo do Banco
+## 📋 Complete Database Schema
 
-### Tabelas Criadas
+### Created Tables
 
 ```sql
-families              -- Famílias/households
-user_profiles         -- Perfis estendidos dos usuários
-family_members        -- Relação usuário-família
-categories            -- Categorias de items (global)
-shopping_items        -- Items da lista (main table)
-purchase_history      -- Histórico de compras (analytics)
+families              -- Families/households
+user_profiles         -- Extended user profiles
+family_members        -- User-family relationship
+categories            -- Item categories (global)
+shopping_items        -- List items (main table)
+purchase_history      -- Purchase history (analytics)
 ```
 
-### Features do Schema
+### Schema Features
 
 **Row Level Security (RLS):**
-- ✅ Usuários só veem dados da própria família
-- ✅ Admins podem gerenciar família
-- ✅ Categorias são públicas (read-only)
+- ✅ Users only see their own family's data
+- ✅ Admins can manage family
+- ✅ Categories are public (read-only)
 
-**Triggers Automáticos:**
-- ✅ `updated_at` atualizado automaticamente
-- ✅ Items marcados como comprados vão para `purchase_history`
+**Automatic Triggers:**
+- ✅ `updated_at` updated automatically
+- ✅ Items marked as purchased go to `purchase_history`
 
-**Views para Analytics:**
-- ✅ `top_purchased_items` - Top 10 items mais comprados
-- ✅ `category_breakdown` - Distribuição por categoria
-- ✅ `user_activity` - Atividade por usuário
+**Analytics Views:**
+- ✅ `top_purchased_items` - Top 10 most purchased items
+- ✅ `category_breakdown` - Distribution by category
+- ✅ `user_activity` - Activity per user
 
-**Indexes para Performance:**
-- ✅ `shopping_items(family_id)` - Queries por família
-- ✅ `shopping_items(checked)` - Filtrar comprados
-- ✅ `purchase_history(purchased_at)` - Analytics temporais
+**Performance Indexes:**
+- ✅ `shopping_items(family_id)` - Queries by family
+- ✅ `shopping_items(checked)` - Filter purchased
+- ✅ `purchase_history(purchased_at)` - Temporal analytics
 
 ---
 
-## 🛠️ Arquivos Criados
+## 🛠️ Created Files
 
-### 1. Schema do Banco
+### 1. Database Schema
 **`supabase/migrations/001_initial_schema.sql`**
-- 450+ linhas de SQL
-- Tabelas completas
+- 450+ lines of SQL
+- Complete tables
 - RLS policies
-- Triggers e functions
-- Views para analytics
-- Comentários detalhados
+- Triggers and functions
+- Analytics views
+- Detailed comments
 
-### 2. Docker Compose do Supabase
+### 2. Supabase Docker Compose
 **`supabase/docker/docker-compose.yml`**
-- Stack completo do Supabase
-- 11 serviços configurados
+- Complete Supabase stack
+- 11 configured services
 - Health checks
-- Volumes persistentes
-- Networks isoladas
+- Persistent volumes
+- Isolated networks
 
-### 3. Configuração de Ambiente
+### 3. Environment Configuration
 **`supabase/docker/env.example`**
-- Todas as variáveis necessárias
-- Comentários explicativos
-- Guia de geração de secrets
-- Instruções de deploy caseiro
+- All necessary variables
+- Explanatory comments
+- Secrets generation guide
+- Home deployment instructions
 
-### 4. Documentação
+### 4. Documentation
 **`ARCHITECTURE.md`**
-- Arquitetura completa
-- Estrutura do monorepo
-- Setup passo-a-passo
-- Segurança e monitoramento
+- Complete architecture
+- Monorepo structure
+- Step-by-step setup
+- Security and monitoring
 
 **`GETTING_STARTED.md`**
-- Guia prático de início
-- Comandos copy-paste
+- Practical getting started guide
+- Copy-paste commands
 - Troubleshooting
-- Checklist de conclusão
+- Completion checklist
 
-**`AGENTS.md`** (atualizado)
-- Referência para LLMs
-- Decisões arquiteturais
-- Convenções de código
+**`AGENTS.md`** (updated)
+- Reference for LLMs
+- Architectural decisions
+- Code conventions
 
 ---
 
-## 🔄 Divisão de Responsabilidades
+## 🔄 Division of Responsibilities
 
 ### Next.js (Frontend)
 ```typescript
-// Usa Supabase DIRETO para:
-- ✅ CRUD simples via PostgREST
+// Uses Supabase DIRECTLY for:
+- ✅ Simple CRUD via PostgREST
 - ✅ Realtime subscriptions
 - ✅ Auth (login/logout/register)
-- ✅ Upload de avatares (Storage)
+- ✅ Avatar uploads (Storage)
 
-// Chama NestJS para:
-- ✅ Analytics complexos
-- ✅ Operações em batch
-- ✅ Lógica de negócio customizada
+// Calls NestJS for:
+- ✅ Complex analytics
+- ✅ Batch operations
+- ✅ Custom business logic
 ```
 
 ### NestJS (Backend)
 ```typescript
-// Usa Supabase Service Client para:
-- ✅ Queries complexas
-- ✅ Aggregações
-- ✅ Validações de negócio
-- ✅ Jobs assíncronos
-- ✅ Integrações externas
+// Uses Supabase Service Client for:
+- ✅ Complex queries
+- ✅ Aggregations
+- ✅ Business validations
+- ✅ Async jobs
+- ✅ External integrations
 ```
 
 ### Supabase
 ```sql
--- Fornece:
-- ✅ PostgreSQL (dados)
-- ✅ PostgREST (API auto-gerada)
-- ✅ GoTrue (autenticação)
+-- Provides:
+- ✅ PostgreSQL (data)
+- ✅ PostgREST (auto-generated API)
+- ✅ GoTrue (authentication)
 - ✅ Realtime (subscriptions)
-- ✅ Storage (arquivos)
-- ✅ RLS (segurança)
+- ✅ Storage (files)
+- ✅ RLS (security)
 ```
 
 ---
 
-## 📅 Timeline Estimado
+## 📅 Estimated Timeline
 
-### ✅ Fase 0: Planejamento (CONCLUÍDO)
-- Decisões arquiteturais: ✅
-- Schema do banco: ✅
+### ✅ Phase 0: Planning (COMPLETED)
+- Architectural decisions: ✅
+- Database schema: ✅
 - Docker config: ✅
-- Documentação: ✅
+- Documentation: ✅
 
-### 🟡 Fase 1: Setup Inicial (Esta Semana)
+### 🟡 Phase 1: Initial Setup (This Week)
 ```bash
-Dia 1-2: Setup Supabase
-  - Configurar .env
-  - Rodar docker-compose
-  - Aplicar migrations
-  - Testar conexões
+Day 1-2: Supabase Setup
+  - Configure .env
+  - Run docker-compose
+  - Apply migrations
+  - Test connections
 
-Dia 3-4: Monorepo
-  - Criar estrutura apps/
-  - Reorganizar Next.js
-  - Criar NestJS base
-  - Configurar workspaces
+Day 3-4: Monorepo
+  - Create apps/ structure
+  - Reorganize Next.js
+  - Create base NestJS
+  - Configure workspaces
 
-Dia 5-7: Integrações
-  - Conectar Next.js → Supabase
-  - Conectar NestJS → Supabase
-  - Criar módulos base NestJS
-  - Testar comunicação
+Day 5-7: Integrations
+  - Connect Next.js → Supabase
+  - Connect NestJS → Supabase
+  - Create base NestJS modules
+  - Test communication
 ```
 
-### 🔵 Fase 2: Features MVP (2 Semanas)
+### 🔵 Phase 2: MVP Features (2 Weeks)
 ```bash
-Semana 1:
-  - Auth real (substituir mock)
-  - CRUD items via NestJS
-  - Realtime no frontend
-  - Sistema de famílias
+Week 1:
+  - Real auth (replace mock)
+  - Items CRUD via NestJS
+  - Realtime on frontend
+  - Family system
 
-Semana 2:
-  - Analytics com dados reais
-  - Dark mode persistente
+Week 2:
+  - Analytics with real data
+  - Persistent dark mode
   - Price, notes, is_urgent
-  - Testes básicos
+  - Basic tests
 ```
 
-### 🟢 Fase 3: Produção (Mês 2)
+### 🟢 Phase 3: Production (Month 2)
 ```bash
 - PWA (installable)
-- Notificações push
-- Backups automáticos
-- Monitoramento
+- Push notifications
+- Automatic backups
+- Monitoring
 - CI/CD
 ```
 
 ---
 
-## 🎓 Tecnologias e Versões
+## 🎓 Technologies and Versions
 
 ```json
 {
@@ -350,92 +350,96 @@ Semana 2:
 
 ---
 
-## 🔐 Segurança Implementada
+## 🔐 Implemented Security
 
-### No Schema
-- ✅ Row Level Security (RLS) em todas as tabelas
-- ✅ Policies baseadas em família do usuário
-- ✅ Service role separado do anon role
-- ✅ Triggers SECURITY DEFINER
+### In Schema
+- ✅ Row Level Security (RLS) on all tables
+- ✅ Family-based user policies
+- ✅ Service role separated from anon role
+- ✅ SECURITY DEFINER triggers
 
-### No Deploy
-- ⚠️ A implementar: Firewall (UFW)
-- ⚠️ A implementar: HTTPS via Nginx/Caddy
-- ⚠️ A implementar: Backups automáticos
-- ⚠️ A implementar: Rate limiting
+### In Deployment
+- ⚠️ To implement: Firewall (UFW)
+- ⚠️ To implement: HTTPS via Nginx/Caddy
+- ⚠️ To implement: Automatic backups
+- ⚠️ To implement: Rate limiting
 
 ---
 
-## 📊 Comparação: System Design vs. Implementado
+## 📊 Comparison: System Design vs. Implemented
 
-| Aspecto | Proposta LLM | Decisão Final | Status |
+| Aspect | LLM Proposal | Final Decision | Status |
 |---------|--------------|---------------|--------|
-| Backend | Express | NestJS | ✅ Melhor estrutura |
-| Estrutura | Separado | Monorepo | ✅ DX melhor |
-| Database | PostgreSQL standalone | Supabase self-hosted | ✅ Mais features |
-| Auth | JWT manual | GoTrue (Supabase) | ✅ Menos código |
-| Realtime | WebSockets manual | Supabase Realtime | ✅ Built-in |
-| Deploy | Docker Compose | Docker Compose | ✅ Mesmo |
-| Monorepo | Não mencionado | Turborepo/Workspaces | ✅ Adicionado |
+| Backend | Express | NestJS | ✅ Better structure |
+| Structure | Separated | Monorepo | ✅ Better DX |
+| Database | PostgreSQL standalone | Supabase self-hosted | ✅ More features |
+| Auth | Manual JWT | GoTrue (Supabase) | ✅ Less code |
+| Realtime | Manual WebSockets | Supabase Realtime | ✅ Built-in |
+| Deploy | Docker Compose | Docker Compose | ✅ Same |
+| Monorepo | Not mentioned | Turborepo/Workspaces | ✅ Added |
 
 ---
 
-## 🚀 Como Usar Esta Documentação
+## 🚀 How to Use This Documentation
 
-### Para Começar Agora:
-1. Leia `GETTING_STARTED.md`
-2. Execute os comandos passo-a-passo
-3. Verifique checklist de conclusão
+### To Start Now:
+1. Read `GETTING_STARTED.md`
+2. Execute commands step-by-step
+3. Verify completion checklist
 
-### Para Entender Arquitetura:
-1. Leia `ARCHITECTURE.md`
-2. Consulte `AGENTS.md` para convenções
-3. Veja schema em `supabase/migrations/`
+### To Understand Architecture:
+1. Read `ARCHITECTURE.md`
+2. Consult `AGENTS.md` for conventions
+3. See schema in `supabase/migrations/`
 
-### Para LLMs/Agentes:
-1. **SEMPRE** leia `AGENTS.md` primeiro
-2. Consulte este arquivo para decisões
-3. Respeite estrutura e convenções
+### For LLMs/Agents:
+1. **ALWAYS** read `AGENTS.md` first
+2. Consult this file for decisions
+3. Respect structure and conventions
 
 ---
 
-## 📞 Próximos Passos Práticos
+## 📞 Practical Next Steps
 
-**O que fazer agora:**
+**What to do now:**
 
 1. **Setup Supabase** (30 min)
    ```bash
    cd supabase/docker
    cp env.example .env
-   # Editar .env com IPs e secrets
+   # Edit .env with IPs and secrets
    docker compose up -d
    ```
 
-2. **Aplicar Migrations** (5 min)
+2. **Apply Migrations** (5 min)
    ```bash
-   # Via Studio UI ou psql
+   # Via Studio UI or psql
    docker exec -i supabase-db psql -U postgres < supabase/migrations/001_initial_schema.sql
    ```
 
-3. **Configurar Monorepo** (1 hora)
+3. **Configure Monorepo** (1 hour)
    ```bash
-   # Criar estrutura apps/
-   # Reorganizar Next.js
-   # Criar NestJS
+   # Create apps/ structure
+   # Reorganize Next.js
+   # Create NestJS
    ```
 
-4. **Testar Conexões** (15 min)
+4. **Test Connections** (15 min)
    ```bash
-   # Testar Supabase API
-   # Testar Next.js
-   # Testar NestJS
+   # Test Supabase API
+   # Test Next.js
+   # Test NestJS
    ```
 
-**Quer que eu crie scripts de setup automatizados ou ajude com algum passo específico?** 🚀
+**✅ Or use automated setup:**
+```bash
+bash scripts/setup.sh
+node scripts/generate-jwt-keys.js
+bash scripts/validate-setup.sh
+```
 
 ---
 
-**Documentação criada:** Dezembro 2024  
-**Versão:** 1.0.0  
-**Baseado em:** Decisões do usuário + System Design proposto
-
+**Documentation created:** December 2024  
+**Version:** 1.0.0  
+**Based on:** User decisions + Proposed system design
